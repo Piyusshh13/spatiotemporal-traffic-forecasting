@@ -86,22 +86,25 @@ Lower is better for both metrics. The current experiment shows a mixed outcome: 
 
 ```mermaid
 flowchart TD
-    U[Browser] --> F[Streamlit dashboard :8501]
-    F -->|HTTP via Docker network| A[FastAPI backend :8000]
-    A --> V[Input validation]
-    V -->|Historical replay| C{Prediction cache}
-    C -->|Hit| R[Return forecast]
-    C -->|Miss| M[DCRNN CPU inference]
-    V -->|Custom prediction| M
-    M -->|Replay prediction| S[Store forecast in cache]
+    U["Browser"] --> F["Streamlit Dashboard - Port 8501"]
+    F -->|"HTTP via Docker Network"| A["FastAPI Backend - Port 8000"]
+    A --> V["Input Validation"]
+
+    V -->|"Historical Replay"| C{"Prediction Cache"}
+    C -->|"Cache Hit"| R["Return Forecast"]
+    C -->|"Cache Miss"| M["DCRNN CPU Inference"]
+
+    V -->|"Custom Prediction"| M
+    M -->|"Replay Prediction"| S["Store Forecast in Cache"]
     S --> R
-    M -->|Custom prediction| R
-    W[Model checkpoint] --> M
-    D[Historical demo windows] --> A
-    G[Sensor metadata] --> A
+    M -->|"Custom Prediction"| R
+
+    W["Model Checkpoint"] --> M
+    D["Historical Demo Windows"] --> A
+    G["Sensor Metadata"] --> A
+
     R --> F
 ```
-
 The backend loads the model and demo data at startup. Historical replay requests reuse cached network-wide predictions, allowing sensor and horizon selections without repeating inference for the same window. Custom prediction requests accept historical observations through the API.
 
 ## Interactive dashboard
