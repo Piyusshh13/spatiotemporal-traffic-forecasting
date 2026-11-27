@@ -1,0 +1,50 @@
+services:
+
+  # ==================== BACKEND ====================
+
+  backend:
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: traffic_backend
+
+    ports:
+      - "8000:8000"
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+    restart: unless-stopped
+
+
+  # ==================== FRONTEND ====================
+
+  frontend:
+
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+
+    container_name: traffic_frontend
+
+    ports:
+      - "8501:8501"
+
+    environment:
+      API_BASE_URL: http://backend:8000
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    restart: unless-stopped

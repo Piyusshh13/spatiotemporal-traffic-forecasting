@@ -1,0 +1,87 @@
+# ==================== PYTHON CACHE ====================
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+
+# ==================== VIRTUAL ENVIRONMENTS ====================
+
+venv/
+.venv/
+env/
+ENV/
+
+
+# ==================== TESTING ====================
+
+.pytest_cache/
+.coverage
+htmlcov/
+
+
+# ==================== JUPYTER NOTEBOOKS ====================
+
+.ipynb_checkpoints/
+
+
+# ==================== MODEL ARTIFACTS ====================
+
+*.pt
+*.pth
+*.pkl
+*.joblib
+*.ckpt
+
+
+# ==================== LARGE DATASETS ====================
+
+*.npz
+*.npy
+*.h5
+*.hdf5
+*.parquet
+
+data/raw/
+data/processed/
+
+
+# ==================== SECRETS ====================
+
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+
+# ==================== IDE FILES ====================
+
+.vscode/
+.idea/
+
+
+# ==================== LOGS ====================
+
+*.log
+logs/
+
+
+# ==================== OPERATING SYSTEM ====================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+
+# ==================== TEMPORARY FILES ====================
+
+*.tmp
+*.bak
+temp/
+
+
+
+# ==================== REQUIRED DEPLOYMENT ARTIFACTS ====================
+
+!artifacts/dcrnn_metr_la_final.pt
+!data/demo_windows.npz
