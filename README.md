@@ -4,6 +4,18 @@ An end-to-end ML engineering project that forecasts highway traffic speeds acros
 
 The system uses historical METR-LA observations to predict traffic speeds 5–60 minutes ahead. It is a historical replay prototype, not a live traffic monitoring service.
 
+
+## Live Demonstration
+
+- [Live Traffic Forecasting Dashboard](https://traffic-forecasting-frontend-v1-0-0.onrender.com)
+- [FastAPI Swagger Documentation](https://traffic-forecasting-backend-v1-0-0.onrender.com/docs)
+- [Backend Health Check](https://traffic-forecasting-backend-v1-0-0.onrender.com/health)
+
+> Hosted on Render's free tier. Initial requests may experience
+> cold-start delays of 50 seconds or more.
+> This system uses historical traffic data, not live traffic feeds.
+
+
 ## Highlights
 
 | Metric | Result |
